@@ -129,7 +129,7 @@ def create_vigimare_object(
     """
 
     identifier = create_identifier(legalname, generated_in, uuid)
-    location_rel = create_location_rel(longitude, latitude)
+    location_rel = create_location_rel(latitude=latitude, longitude=longitude)
 
     data_object = VigimareObject(
         Identifier=identifier,
@@ -192,7 +192,7 @@ def create_vigimare_vessel(
         VigimareVessel data object
     """
     identifier = create_identifier(legalname, generated_in, uuid)
-    location_rel = create_location_rel(longitude, latitude, cog, heading, speed)
+    location_rel = create_location_rel(latitude=latitude, longitude=longitude, cog=cog, heading=heading, speed=speed)
 
     data_object = VigimareVessel(
         Identifier=identifier,
@@ -257,7 +257,7 @@ def create_vigimare_alert(
           are used to construct the respective components.
     """
     identifier = create_identifier(legalname, generated_in, uuid)
-    location_rel = create_location_rel(longitude, latitude)
+    location_rel = create_location_rel(latitude=latitude, longitude=longitude)
     involved_object_rel = create_involved_object_rel(involved_object)
 
     if anomaly is not None:
@@ -305,7 +305,7 @@ def create_vigimare_indication(
     """
 
     identifier = create_identifier(legalname, generated_in, uuid)
-    location_rel = create_location_rel(longitude, latitude)
+    location_rel = create_location_rel(latitude=latitude, longitude=longitude)
     involved_object_rel = create_involved_object_rel(involved_object)
     data_object = VigimareIndication(
         Identifier=identifier,
