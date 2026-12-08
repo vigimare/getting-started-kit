@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from io import BytesIO
 from uuid import UUID, uuid4
 
@@ -31,7 +31,9 @@ def create_identifier(
 
     Args:
         legalname: Legal name for the generated_by field. Returns None if not provided.
-        generated_in: Timestamp for generation. Defaults to current time if not provided.
+        generated_in: Timestamp for generation. Defaults to current UTC time if not provided.
+            A datetime is converted to UTC (a naive datetime is assumed to already be UTC)
+            and formatted as ISO 8601 with a trailing Z. A string is used as-is.
         uuid: Unique identifier. Auto-generated if not provided.
 
     Returns:
@@ -43,7 +45,12 @@ def create_identifier(
     generated_by = GeneratedBy(legalname)
 
     if generated_in is None:
-        generated_in = datetime.now().replace(microsecond=0).isoformat()
+        generated_in = datetime.now(timezone.utc)
+
+    if isinstance(generated_in, datetime):
+        if generated_in.tzinfo is None:
+            generated_in = generated_in.replace(tzinfo=timezone.utc)
+        generated_in = generated_in.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
     if uuid is None:
         uuid = uuid4()

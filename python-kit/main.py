@@ -29,7 +29,7 @@ if __name__ == "__main__":
     # Create a vigimare vessel
     vigimare_vessel = create_vigimare_vessel(
         legalname="My AIS service",
-        generated_in=datetime(2025, 1, 2, 3, 4, 5, tzinfo=timezone.utc).isoformat(),
+        generated_in=datetime(2025, 1, 2, 3, 4, 5, tzinfo=timezone.utc),
         uuid=None,  # Will be generated
         latitude=59.3293,
         longitude=18.0686,
